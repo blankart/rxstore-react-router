@@ -1,4 +1,4 @@
-import { match } from "react-router";
+import { match, RouteComponentProps } from "react-router";
 import { CallHistory, LocationChange } from "../constants";
 
 export interface LocationChangeAction {
@@ -26,6 +26,6 @@ export type GoForwardAction = { type: CallHistory, payload: GoForwardActionPaylo
 export type RouterAction = LocationChangeAction | CallHistoryAction 
 
 export interface RouterState {
-    location: Location 
+    location: RouteComponentProps[ 'location' ] 
     match: match 
 }

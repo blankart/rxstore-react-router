@@ -9,14 +9,14 @@ import pkg from './package.json'
 
 const config = {
     input: 'src/index.ts',
-    external: Object.keys( pkg.peerDependencies || {} ).concat( 'react-dom', 'react', 'rxjs', 'rxstore-observer', 'react-rxstore-observer', 'react-router', 'react-router-dom' ),
+    external: Object.keys( pkg.peerDependencies ),
     output: {
         file: "dist/rxstore-react-router.js",
         format: 'umd',
         name: 'RxstoreReactRouter',
         globals: {
             react: 'React',
-            'react-dom': 'ReactDOM',
+            'react-router': 'ReactRouter',
         },
     },
     plugins: [
@@ -27,6 +27,7 @@ const config = {
             babelHelpers: 'runtime',
         } ),
         replace( {
+            preventAssignment: true,
             'process.env.NODE_ENV': JSON.stringify( process.env.NODE_ENV ),
         } ),
         commonjs(),
