@@ -4,18 +4,9 @@ import { RouterAction, RouterState } from "../types"
 const initialRouterState: RouterState = {
     location: {
         pathname: '',
-        port: '',
-        protocol: '',
-        hash: '',
-        host: '',
-        hostname: '',
-        ancestorOrigins: {} as DOMStringList,
-        href: '',
-        origin: '',
         search: '',
-        assign: ( url: string ) => url,
-        reload: () => true,
-        replace: ( url: string ) => url 
+        hash: '',
+        state: undefined,
     },
     match: {
         params: {},
